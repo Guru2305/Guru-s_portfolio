@@ -1,0 +1,182 @@
+.about-section {
+  padding: var(--space-section) 2rem;
+  background-color: var(--background-alt);
+  transition: background-color var(--transition-normal);
+  position: relative;
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Bento Grid Layout */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Base Bento Card */
+.bento-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 2.25rem;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+}
+
+.bento-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+}
+
+/* Card Badges */
+.bento-card .badge {
+  align-self: flex-start;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--primary-glow);
+  color: var(--primary);
+  border-radius: var(--radius-full);
+  margin-bottom: 1.25rem;
+}
+
+/* Biography Anchor Card */
+.bento-bio {
+  grid-column: span 2;
+  grid-row: span 2;
+  justify-content: space-between;
+  background-image: radial-gradient(circle at 100% 0%, var(--primary-glow) 0%, transparent 60%);
+}
+
+.bento-bio h3 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--foreground);
+  margin-bottom: 1.25rem;
+}
+
+.bento-bio p {
+  font-size: 1.05rem;
+  color: var(--foreground-muted);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.bio-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--secondary);
+}
+
+.bio-footer .location {
+  font-size: 0.875rem;
+  color: var(--foreground-muted);
+  font-weight: 500;
+}
+
+.bio-footer .learn-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.bio-footer .learn-more:hover {
+  color: var(--primary-hover);
+}
+
+/* Service Cards */
+.icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-md);
+  background-color: var(--background);
+  border: 1px solid var(--secondary);
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+  transition: all var(--transition-fast);
+}
+
+.bento-card:hover .icon-box {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  transform: scale(1.05);
+}
+
+.bento-card h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.75rem;
+}
+
+.bento-card p {
+  font-size: 0.95rem;
+  color: var(--foreground-muted);
+  line-height: 1.5;
+}
+
+/* Philosophy Card */
+.bento-metric {
+  grid-column: span 1;
+  background-image: radial-gradient(circle at 0% 100%, var(--accent-glow) 0%, transparent 60%);
+}
+
+.philosophy-quote {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--foreground);
+  margin-top: 0.5rem;
+}
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .bento-bio {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  
+  .bento-bio h3 {
+    font-size: 1.75rem;
+  }
+  
+  .bio-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
