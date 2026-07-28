@@ -48,10 +48,10 @@ const About = () => {
             <span className="badge">Biography</span>
             <h3>Who I Am</h3>
             <p>
-              I am a passionate developer and UI/UX designer with a unique blend of technical expertise and creative vision. My goal is to build digital experiences that feel natural, intuitive, and effortless.
+              I am a Frontend Developer and UI/UX Designer dedicated to crafting digital products that balance aesthetic design with high-performance code. Over the past two years, I’ve specialized in bridging the gap between design and engineering—translating Figma prototypes into pixel-perfect React and Tailwind CSS components.
             </p>
             <p>
-              With over 2 years of hands-on experience, I bridge the gap between design concepts and robust engineering. I build with pixel-perfection and clean code principles.
+              My technical scope extends across the full stack, building clean backend architectures and secure APIs with Node.js and MongoDB. By grounding my process in user research and wireframing intuitive user flows, I ensure every product is built for speed, clarity, and an effortless user experience.
             </p>
             <div className="bio-footer">
               <span className="location">Based in Vellore, Tamil Nadu, India</span>
