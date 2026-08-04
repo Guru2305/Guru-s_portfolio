@@ -44,13 +44,15 @@ function App() {
   return (
     <div className="App">
       <Header theme={theme} toggleTheme={toggleTheme} />
-      <main>
+
+      <main className="desktop-wrapper">
         <Hero />
         <About />
         <Work />
         <Skills />
         <Contact />
       </main>
+
       <Footer />
     </div>
   );

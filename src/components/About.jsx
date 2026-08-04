@@ -1,86 +1,111 @@
 import React from 'react';
-import { Code, Palette, Lightbulb, Zap, ArrowUpRight } from 'lucide-react';
+import { Code, Palette, Lightbulb, Zap, ArrowUpRight, Cpu, UserCheck } from 'lucide-react';
 import '../styles/About.css';
 
 const services = [
   {
-    icon: <Code size={30} />,
+    icon: <Code size={26} />,
     title: 'Web Development',
-    desc: 'Building high-performance, responsive interfaces using React, Next.js, and modern CSS.',
-    class: 'bento-dev'
+    desc: 'Building responsive, accessible web interfaces with React, Next.js, and clean CSS architecture.',
+    badge: 'CORE_DEV'
   },
   {
-    icon: <Palette size={30} />,
+    icon: <Palette size={26} />,
     title: 'UI/UX Design',
-    desc: 'Designing intuitive user flows, detailed wireframes, and beautiful UI mockups in Figma.',
-    class: 'bento-design'
+    desc: 'Designing user flows, retro-modern UI systems, and interactive prototypes in Figma.',
+    badge: 'VISUAL'
   },
   {
-    icon: <Zap size={30} />,
-    title: 'Optimization',
-    desc: 'Ensuring ultra-fast page load times, SEO audits, and smooth 60fps micro-animations.',
-    class: 'bento-perf'
+    icon: <Zap size={26} />,
+    title: 'Performance & SEO',
+    desc: 'Optimizing page load speed, SEO score, Lighthouse metrics, and smooth 60fps animations.',
+    badge: 'SPEED'
   },
   {
-    icon: <Lightbulb size={30} />,
+    icon: <Lightbulb size={26} />,
     title: 'Creative Strategy',
-    desc: 'Translating complex client requirements into clean, strategic digital solutions.',
-    class: 'bento-creative'
+    desc: 'Translating business goals into strategic product design and memorable user journeys.',
+    badge: 'STRATEGY'
   }
 ];
 
 const About = () => {
   return (
     <section id="about" className="about-section">
-      <div className="about-container">
-        <div className="section-header reveal-on-scroll">
-          <span className="section-subtitle">Introduction</span>
-          <h2 className="section-title">About Me & Services</h2>
-          <p className="section-desc">
-            A developer who designs, and a designer who codes. Here is how I can help bring your digital vision to life.
-          </p>
+      <div className="retro-window about-window">
+        {/* Window Header */}
+        <div className="window-header">
+          <div className="window-controls">
+            <span className="window-dot close"></span>
+            <span className="window-dot min"></span>
+            <span className="window-dot max"></span>
+          </div>
+          <div className="window-title">
+            <UserCheck size={14} />
+            <span>System_Info.app — About_Me.dmg</span>
+          </div>
+          <div className="window-badge">
+            <span>TYPE: BIO_CARD</span>
+          </div>
         </div>
 
-        {/* Bento Grid */}
-        <div className="bento-grid">
-          {/* Main Bio Card */}
-          <div className="bento-card bento-bio reveal-on-scroll">
-            <span className="badge">Biography</span>
-            <h3>Who I Am</h3>
-            <p>
-              I am a Frontend Developer and UI/UX Designer dedicated to crafting digital products that balance aesthetic design with high-performance code. Over the past two years, I’ve specialized in bridging the gap between design and engineering—translating Figma prototypes into pixel-perfect React and Tailwind CSS components.
+        {/* Window Body */}
+        <div className="window-body">
+          <div className="section-header">
+            <span className="section-subtitle">System Info</span>
+            <h2 className="section-title">About Me & Core Services</h2>
+            <p className="section-desc">
+              Bridging design and engineering to build memorable, high-performance web applications.
             </p>
-            <p>
-              My technical scope extends across the full stack, building clean backend architectures and secure APIs with Node.js and MongoDB. By grounding my process in user research and wireframing intuitive user flows, I ensure every product is built for speed, clarity, and an effortless user experience.
-            </p>
-            <div className="bio-footer">
-              <span className="location">Based in Vellore, Tamil Nadu, India</span>
-              <a href="#contact" className="learn-more">
-                Work together <ArrowUpRight size={16} />
-              </a>
-            </div>
           </div>
 
-          {/* Service Cards */}
-          {services.map((service, index) => (
-            <div 
-              key={service.title} 
-              className={`bento-card ${service.class} reveal-on-scroll`}
-              style={{ transitionDelay: `${index * 0.1}s` }}
-            >
-              <div className="icon-box">{service.icon}</div>
-              <h4>{service.title}</h4>
-              <p>{service.desc}</p>
+          <div className="retro-bento-grid">
+            {/* Biography Card */}
+            <div className="retro-card bio-card">
+              <div className="retro-card-header">
+                <Cpu size={18} />
+                <span>BIOGRAPHY.TXT</span>
+              </div>
+              <div className="bio-content">
+                <h3>Who I Am</h3>
+                <p>
+                  I am a Web Developer and UI/UX Designer dedicated to crafting digital products that balance aesthetic precision with clean, scalable code. Over the past two years, I have specialized in translating ideas and Figma designs into pixel-perfect web applications.
+                </p>
+                <p>
+                  My technical domain spans React, JavaScript, modern CSS, and full-stack API integration. Every project is built for speed, usability, and visual delight.
+                </p>
+                <div className="bio-footer-bar">
+                  <span className="bio-location-tag">LOCATION: VELLORE, INDIA</span>
+                  <a href="#contact" className="retro-link-btn">
+                    <span>Contact Me</span>
+                    <ArrowUpRight size={14} />
+                  </a>
+                </div>
+              </div>
             </div>
-          ))}
 
-          {/* Dynamic Interactive Card (Fun Fact or Stats) */}
-          <div className="bento-card bento-metric reveal-on-scroll" style={{ transitionDelay: '0.4s' }}>
-            <span className="badge">Philosophy</span>
-            <h4>Invisible Design</h4>
-            <p className="philosophy-quote">
-              "Good design is invisible. It does not distract the user, but guides them seamlessly to their goal."
-            </p>
+            {/* Services Cards */}
+            {services.map((service) => (
+              <div key={service.title} className="retro-card service-card">
+                <div className="retro-card-header">
+                  <div className="service-icon">{service.icon}</div>
+                  <span className="service-badge">{service.badge}</span>
+                </div>
+                <h4>{service.title}</h4>
+                <p>{service.desc}</p>
+              </div>
+            ))}
+
+            {/* Design Philosophy Card */}
+            <div className="retro-card philosophy-card">
+              <div className="retro-card-header">
+                <span>PHILOSOPHY.LOG</span>
+              </div>
+              <h4>Invisible Design</h4>
+              <p className="philosophy-quote">
+                "Great design solves problems effortlessly. It feels intuitive, responsive, and delightful at every click."
+              </p>
+            </div>
           </div>
         </div>
       </div>

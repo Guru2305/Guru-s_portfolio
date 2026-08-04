@@ -1,76 +1,70 @@
 import React from 'react';
-import { Palette, ExternalLink } from 'lucide-react';
+import { ExternalLink, Eye, Monitor } from 'lucide-react';
 import '../styles/ProjectCard.css';
 
 const ProjectCard = ({ project, index }) => {
   return (
-    <div 
-      className="project-card"
-      style={{ animationDelay: `${index * 0.1}s` }}
-    >
-      {/* High-fidelity Vector CSS Mockup */}
-      <div className="project-thumbnail" style={{ background: project.gradient }}>
-        <div className="mockup-device">
-          <div className="mockup-header">
-            <div className="mockup-dots">
-              <span className="dot dot-red"></span>
-              <span className="dot dot-yellow"></span>
-              <span className="dot dot-green"></span>
-            </div>
-            <div className="mockup-address">
-              guru.dev/{project.title.toLowerCase().replace(/\s+/g, '-')}
-            </div>
-          </div>
-          
-          <div className="mockup-body">
-            {project.category === 'mobile' ? (
-              <div className="mockup-mobile-shell">
-                <div className="mockup-mobile-screen">
-                  <div className="mockup-mobile-hero"></div>
-                  <div className="mockup-mobile-list">
-                    <div className="mockup-mobile-item"></div>
-                    <div className="mockup-mobile-item"></div>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <div className="mockup-dashboard">
-                <div className="mockup-dash-sidebar"></div>
-                <div className="mockup-dash-content">
-                  <div className="mockup-dash-header"></div>
-                  <div className="mockup-dash-grid">
-                    <div className="mockup-dash-item"></div>
-                    <div className="mockup-dash-item"></div>
-                    <div className="mockup-dash-item"></div>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
+    <div className="retro-project-card">
+      {/* Mini Window Bar for Card */}
+      <div className="card-window-bar">
+        <div className="window-controls">
+          <span className="window-dot close"></span>
+          <span className="window-dot min"></span>
+          <span className="window-dot max"></span>
+        </div>
+        <div className="card-window-filename">
+          <Monitor size={12} />
+          <span>{project.title.toLowerCase().replace(/\s+/g, '_')}.app</span>
         </div>
       </div>
 
-      {/* Project details */}
-      <div className="project-info">
-        <div className="project-meta">
-          <span className="project-cat">{project.category}</span>
-          <div className="project-links">
-            <a href={project.designUrl} target="_blank" rel="noreferrer" className="proj-link-icon" aria-label="Design Case / UI Mockups">
-              <Palette size={18} />
-            </a>
-            <a href={project.websiteUrl} target="_blank" rel="noreferrer" className="proj-link-icon" aria-label="Live Website Production">
-              <ExternalLink size={18} />
-            </a>
+      {/* Retro Thumbnail Banner */}
+      <div className="project-thumbnail" style={{ background: project.gradient }}>
+        {project.image ? (
+          <img src={project.image} alt={project.title} className="project-card-full-image" />
+        ) : (
+          <div className="mockup-screen-preview">
+            <div className="screen-line line-1"></div>
+            <div className="screen-line line-2"></div>
+            <div className="screen-blocks">
+              <div className="block"></div>
+              <div className="block"></div>
+              <div className="block"></div>
+            </div>
           </div>
+        )}
+
+        <div className="mockup-header-bar">
+          <span className="address-bar">https://{project.title.toLowerCase().replace(/\s+/g, '')}.dev</span>
         </div>
-        
+      </div>
+
+      {/* Info Content */}
+      <div className="project-info">
+        <div className="project-category-row">
+          <span className="category-pill">{project.category.toUpperCase()}</span>
+        </div>
+
         <h3 className="project-title-text">{project.title}</h3>
         <p className="project-description-text">{project.description}</p>
-        
+
         <div className="tags">
           {project.tags.map((tag, idx) => (
-            <span key={idx} className="tag">{tag}</span>
+            <span key={idx} className="tag-pill">{tag}</span>
           ))}
+        </div>
+
+        <div className="card-actions">
+          <a href={project.websiteUrl} target="_blank" rel="noreferrer" className="btn-retro btn-retro-primary card-action-btn">
+            <ExternalLink size={14} />
+            <span>Launch Live</span>
+          </a>
+          {project.designUrl && (
+            <a href={project.designUrl} target="_blank" rel="noreferrer" className="btn-retro btn-retro-secondary card-action-btn">
+              <Eye size={14} />
+              <span>Preview</span>
+            </a>
+          )}
         </div>
       </div>
     </div>

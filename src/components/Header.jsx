@@ -1,19 +1,26 @@
 import React, { useState, useEffect } from 'react';
-import { Sun, Moon, Menu, X } from 'lucide-react';
+import { Sun, Moon, Menu, X, Terminal, Clock } from 'lucide-react';
 import '../styles/Header.css';
 
 const Header = ({ theme, toggleTheme }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState('hero');
+  const [time, setTime] = useState('');
+
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      setTime(now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    };
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-
-      // Track active section on scroll
-      const sections = ['home', 'about', 'work', 'skills', 'contact'];
-      const scrollPosition = window.scrollY + 100;
+      const sections = ['hero', 'about', 'work', 'skills', 'contact'];
+      const scrollPosition = window.scrollY + 120;
 
       for (const section of sections) {
         const el = document.getElementById(section);
@@ -37,129 +44,92 @@ const Header = ({ theme, toggleTheme }) => {
     setMobileMenuOpen(false);
     const target = document.getElementById(targetId);
     if (target) {
-      window.scrollTo({
-        top: targetId === 'home' ? 0 : target.offsetTop - 80,
-        behavior: 'smooth',
-      });
+      target.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
-      <div className="header-container">
-        <a href="#home" onClick={(e) => handleNavClick(e, 'home')} className="logo">
-          THAILASH GURU<span>.</span>
-        </a>
-
-        {/* Desktop Nav */}
-        <nav className="desktop-nav">
-          <ul>
-            <li>
-              <a 
-                href="#about" 
-                onClick={(e) => handleNavClick(e, 'about')}
-                className={activeSection === 'about' ? 'active' : ''}
-              >
-                About
-              </a>
-            </li>
-            <li>
-              <a 
-                href="#work" 
-                onClick={(e) => handleNavClick(e, 'work')}
-                className={activeSection === 'work' ? 'active' : ''}
-              >
-                Work
-              </a>
-            </li>
-            <li>
-              <a 
-                href="#skills" 
-                onClick={(e) => handleNavClick(e, 'skills')}
-                className={activeSection === 'skills' ? 'active' : ''}
-              >
-                Skills
-              </a>
-            </li>
-            <li>
-              <a 
-                href="#contact" 
-                onClick={(e) => handleNavClick(e, 'contact')}
-                className={activeSection === 'contact' ? 'active' : ''}
-              >
-                Contact
-              </a>
-            </li>
-          </ul>
-        </nav>
-
-        <div className="actions">
-          {/* Theme Switcher Button */}
-          <button 
-            onClick={toggleTheme} 
-            className="theme-toggle" 
-            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-          >
-            {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
-          </button>
-
-          {/* Let's Talk CTA (Desktop) */}
-          <a href="#contact" onClick={(e) => handleNavClick(e, 'contact')} className="talk-btn">
-            Let's Talk
+    <header className="mac-system-bar">
+      <div className="system-bar-container">
+        {/* Left Side: System Icon & Menu */}
+        <div className="system-bar-left">
+          <a href="#hero" onClick={(e) => handleNavClick(e, 'hero')} className="system-logo">
+            <Terminal size={18} />
+            <span>Thailash-OS</span>
           </a>
 
-          {/* Mobile Menu Toggle Button */}
-          <button 
-            className="mobile-toggle" 
+          <nav className="desktop-menu">
+            <a
+              href="#about"
+              onClick={(e) => handleNavClick(e, 'about')}
+              className={`menu-item ${activeSection === 'about' ? 'active' : ''}`}
+            >
+              /about
+            </a>
+            <a
+              href="#work"
+              onClick={(e) => handleNavClick(e, 'work')}
+              className={`menu-item ${activeSection === 'work' ? 'active' : ''}`}
+            >
+              /projects
+            </a>
+            <a
+              href="#skills"
+              onClick={(e) => handleNavClick(e, 'skills')}
+              className={`menu-item ${activeSection === 'skills' ? 'active' : ''}`}
+            >
+              /skills
+            </a>
+            <a
+              href="#contact"
+              onClick={(e) => handleNavClick(e, 'contact')}
+              className={`menu-item ${activeSection === 'contact' ? 'active' : ''}`}
+            >
+              /slack_chat
+            </a>
+          </nav>
+        </div>
+
+        {/* Right Side: Status, Time & Controls */}
+        <div className="system-bar-right">
+          <div className="system-status-pill">
+            <span className="status-dot"></span>
+            <span className="status-text">AVAILABLE</span>
+          </div>
+
+          <div className="system-clock">
+            <Clock size={14} />
+            <span>{time || '12:00 PM'}</span>
+          </div>
+
+          <button
+            onClick={toggleTheme}
+            className="retro-theme-toggle"
+            aria-label="Toggle Theme"
+          >
+            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            <span>{theme === 'light' ? 'DARK' : 'LIGHT'}</span>
+          </button>
+
+          <button
+            className="mobile-hamburger"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
 
       {/* Mobile Nav Overlay */}
-      <nav className={`mobile-nav ${mobileMenuOpen ? 'open' : ''}`}>
-        <ul>
-          <li>
-            <a 
-              href="#about" 
-              onClick={(e) => handleNavClick(e, 'about')}
-              className={activeSection === 'about' ? 'active' : ''}
-            >
-              About
-            </a>
-          </li>
-          <li>
-            <a 
-              href="#work" 
-              onClick={(e) => handleNavClick(e, 'work')}
-              className={activeSection === 'work' ? 'active' : ''}
-            >
-              Work
-            </a>
-          </li>
-          <li>
-            <a 
-              href="#skills" 
-              onClick={(e) => handleNavClick(e, 'skills')}
-              className={activeSection === 'skills' ? 'active' : ''}
-            >
-              Skills
-            </a>
-          </li>
-          <li>
-            <a 
-              href="#contact" 
-              onClick={(e) => handleNavClick(e, 'contact')}
-              className={activeSection === 'contact' ? 'active' : ''}
-            >
-              Contact
-            </a>
-          </li>
-        </ul>
-      </nav>
+      {mobileMenuOpen && (
+        <nav className="mobile-system-menu">
+          <a href="#about" onClick={(e) => handleNavClick(e, 'about')}>/about.dmg</a>
+          <a href="#work" onClick={(e) => handleNavClick(e, 'work')}>/projects.folder</a>
+          <a href="#skills" onClick={(e) => handleNavClick(e, 'skills')}>/system_specs</a>
+          <a href="#contact" onClick={(e) => handleNavClick(e, 'contact')}>/slack_channel</a>
+        </nav>
+      )}
     </header>
   );
 };

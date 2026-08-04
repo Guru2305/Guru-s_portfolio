@@ -1,63 +1,71 @@
 .work-section {
-  padding: var(--space-section) 2rem;
-  background-color: var(--background);
-  transition: background-color var(--transition-normal);
+  width: 100%;
 }
 
-.work-container {
-  max-width: 1200px;
-  margin: 0 auto;
+.retro-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--window-bg-alt);
+  border: 2px solid var(--border-color);
+  box-shadow: 3px 3px 0px var(--shadow-color);
+  padding: 10px 16px;
+  border-radius: var(--radius-xs);
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
 }
 
-/* Filter Tabs */
+.filter-label-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--foreground-muted);
+}
+
 .filter-tabs {
   display: flex;
-  justify-content: center;
+  gap: 0.8rem;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 3.5rem;
 }
 
-.filter-btn {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--foreground-muted);
-  background-color: var(--card-bg);
-  border: 1px solid var(--card-border);
-  padding: 0.6rem 1.25rem;
-  border-radius: var(--radius-full);
+.retro-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  background: var(--window-bg);
+  color: var(--foreground);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-xs);
   cursor: pointer;
   transition: all var(--transition-fast);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 2px 2px 0px var(--shadow-color);
 }
 
-.filter-btn:hover {
-  background-color: var(--background-alt);
-  color: var(--foreground);
-  transform: translateY(-1px);
+.retro-tab-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--shadow-color);
 }
 
-.filter-btn.active {
-  background-color: var(--primary);
-  border-color: var(--primary);
+.retro-tab-btn.active {
+  background: var(--primary);
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.25);
 }
 
-/* Grid Layout */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 2rem;
 }
 
 @media (max-width: 768px) {
   .projects-grid {
     grid-template-columns: 1fr;
-  }
-  
-  .filter-tabs {
-    margin-bottom: 2.5rem;
   }
 }

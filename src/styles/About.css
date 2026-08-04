@@ -1,182 +1,162 @@
 .about-section {
-  padding: var(--space-section) 2rem;
-  background-color: var(--background-alt);
-  transition: background-color var(--transition-normal);
-  position: relative;
+  width: 100%;
 }
 
-.about-container {
-  max-width: 1200px;
-  margin: 0 auto;
+.about-window {
+  margin-top: 0;
 }
 
-/* Bento Grid Layout */
-.bento-grid {
+.retro-bento-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
-/* Base Bento Card */
-.bento-card {
-  background-color: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-md);
-  padding: 2.25rem;
-  position: relative;
-  overflow: hidden;
-  transition: all var(--transition-normal);
+.retro-card {
+  background: var(--window-bg-alt);
+  border: 2.5px solid var(--border-color);
+  box-shadow: 4px 4px 0px var(--shadow-color);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
 }
 
-.bento-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--primary);
-  box-shadow: var(--shadow-md), var(--shadow-glow);
+.retro-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--shadow-color);
 }
 
-/* Card Badges */
-.bento-card .badge {
-  align-self: flex-start;
-  font-family: var(--font-body);
-  font-size: 0.75rem;
+.retro-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 10px;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.25rem 0.75rem;
-  background-color: var(--primary-glow);
-  color: var(--primary);
-  border-radius: var(--radius-full);
-  margin-bottom: 1.25rem;
+  color: var(--foreground-muted);
 }
 
-/* Biography Anchor Card */
-.bento-bio {
+.bio-card {
   grid-column: span 2;
   grid-row: span 2;
   justify-content: space-between;
-  background-image: radial-gradient(circle at 100% 0%, var(--primary-glow) 0%, transparent 60%);
+  background: var(--window-bg);
 }
 
-.bento-bio h3 {
-  font-size: 2rem;
+.bio-content h3 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
   font-weight: 800;
+  margin-bottom: 1rem;
   color: var(--foreground);
-  margin-bottom: 1.25rem;
 }
 
-.bento-bio p {
+.bio-content p {
+  font-family: var(--font-body);
   font-size: 1.05rem;
-  color: var(--foreground-muted);
   line-height: 1.6;
-  margin-bottom: 1.25rem;
+  color: var(--foreground-muted);
+  margin-bottom: 1rem;
 }
 
-.bio-footer {
+.bio-footer-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--secondary);
+  padding-top: 1.2rem;
+  border-top: 2px dashed var(--border-color);
 }
 
-.bio-footer .location {
-  font-size: 0.875rem;
+.bio-location-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
   color: var(--foreground-muted);
-  font-weight: 500;
 }
 
-.bio-footer .learn-more {
+.retro-link-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  font-size: 0.9rem;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--primary);
+  background: var(--window-bg-alt);
+  border: 1.5px solid var(--border-color);
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  box-shadow: 2px 2px 0px var(--shadow-color);
 }
 
-.bio-footer .learn-more:hover {
-  color: var(--primary-hover);
+.retro-link-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--shadow-color);
 }
 
-/* Service Cards */
-.icon-box {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 54px;
-  height: 54px;
-  border-radius: var(--radius-md);
-  background-color: var(--background);
-  border: 1px solid var(--secondary);
-  color: var(--primary);
-  margin-bottom: 1.5rem;
-  transition: all var(--transition-fast);
-}
-
-.bento-card:hover .icon-box {
-  background-color: var(--primary);
-  color: #ffffff;
-  border-color: var(--primary);
-  transform: scale(1.05);
-}
-
-.bento-card h4 {
-  font-size: 1.25rem;
+.service-card h4 {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
   font-weight: 700;
+  margin-bottom: 0.5rem;
   color: var(--foreground);
-  margin-bottom: 0.75rem;
 }
 
-.bento-card p {
-  font-size: 0.95rem;
+.service-card p {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
   color: var(--foreground-muted);
   line-height: 1.5;
 }
 
-/* Philosophy Card */
-.bento-metric {
+.service-icon {
+  width: 42px;
+  height: 42px;
+  background: var(--window-bg);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+}
+
+.service-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: var(--primary);
+  color: #ffffff;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+}
+
+.philosophy-card {
   grid-column: span 1;
-  background-image: radial-gradient(circle at 0% 100%, var(--accent-glow) 0%, transparent 60%);
+  background: var(--window-bg-alt);
 }
 
 .philosophy-quote {
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
   font-style: italic;
-  font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--foreground);
   margin-top: 0.5rem;
 }
 
-/* RESPONSIVE BREAKPOINTS */
-@media (max-width: 1024px) {
-  .bento-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .bento-grid {
+@media (max-width: 960px) {
+  .retro-bento-grid {
     grid-template-columns: 1fr;
   }
-  
-  .bento-bio {
+  .bio-card {
     grid-column: span 1;
     grid-row: span 1;
-  }
-  
-  .bento-bio h3 {
-    font-size: 1.75rem;
-  }
-  
-  .bio-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
   }
 }
