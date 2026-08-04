@@ -156,8 +156,8 @@ const Hero = () => {
                 </div>
 
                 <div className="card-footer-info">
-                  <Sparkles size={14} className="sparkle-icon" />
-                  <span>ANIMATED RETRO GRID ENGINE v2.0</span>
+                  <Terminal size={14} className="sparkle-icon" />
+                  <span>const dev = new FullstackDeveloper({ status: "ACTIVE" });</span>
                 </div>
               </div>
             </div>
