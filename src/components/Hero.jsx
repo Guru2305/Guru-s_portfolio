@@ -157,7 +157,7 @@ const Hero = () => {
 
                 <div className="card-footer-info">
                   <Terminal size={14} className="sparkle-icon" />
-                  <span>const dev = new FullstackDeveloper({ status: "ACTIVE" });</span>
+                  <span>{"const dev = new FullstackDeveloper({ status: 'ACTIVE' });"}</span>
                 </div>
               </div>
             </div>
